@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resting in God – Season 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #365233;
+    --forest-dark: #243720;
+    --forest-light: #4a7045;
+    --forest-pale: #edf4ec;
+    --gold: #c9943a;
+    --gold-light: #f0c97a;
+    --gold-pale: #fdf6e8;
+    --cream: #faf8f3;
+    --warm-white: #fffdf8;
+    --text-dark: #1e2b1d;
+    --text-mid: #4a5e48;
+    --text-light: #7a9278;
+    --border: #c8ddc6;
+    --shadow: rgba(54,82,51,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 50%, var(--forest-light) 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    pointer-events: none;
+  }
+
+  .series-badge {
+    display: inline-block;
+    background: rgba(201,148,58,0.25);
+    border: 1px solid rgba(201,148,58,0.5);
+    color: var(--gold-light);
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .site-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    margin-bottom: 8px;
+  }
+
+  .site-header .season-label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(16px, 3.5vw, 22px);
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  .site-header .psalm-ref {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    font-style: italic;
+    letter-spacing: 0.3px;
+  }
+
+  /* Leaf accents */
+  .leaf-accent {
+    position: absolute;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .leaf-l { top: -20px; left: -30px; transform: rotate(-30deg); font-size: 120px; }
+  .leaf-r { bottom: -20px; right: -20px; transform: rotate(150deg); font-size: 100px; }
+
+  /* ── TAB BAR ── */
+  .tab-wrapper {
+    background: var(--forest-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+
+  .tab-bar {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 14px 10px 12px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: rgba(255,255,255,0.55);
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .tab-btn:hover {
+    color: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .tab-btn.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+    background: rgba(201,148,58,0.1);
+  }
+
+  .tab-btn .tab-icon {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 3px;
+    line-height: 1;
+  }
+
+  /* ── CONTENT AREA ── */
+  .content-area {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  .tab-panel { display: none; animation: fadeUp 0.4s ease; }
+  .tab-panel.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── INTRO PANEL ── */
+  .intro-hero {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+    border-radius: 18px;
+    padding: 36px 32px;
+    color: #fff;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .intro-hero::after {
+    content: '🌿';
+    position: absolute;
+    right: 20px; bottom: 10px;
+    font-size: 80px;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .intro-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  .intro-hero .verse {
+    font-size: 15px;
+    line-height: 1.7;
+    opacity: 0.9;
+    border-left: 3px solid var(--gold-light);
+    padding-left: 14px;
+    margin: 16px 0 0;
+    font-style: italic;
+  }
+  .intro-hero .verse cite {
+    display: block;
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 6px;
+    font-style: normal;
+    letter-spacing: 0.5px;
+  }
+
+  .how-to-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .how-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 18px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .how-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px var(--shadow);
+  }
+  .how-card .hc-icon { font-size: 32px; margin-bottom: 10px; }
+  .how-card h3 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .how-card p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-mid);
+  }
+
+  .season-nav {
+    background: var(--gold-pale);
+    border: 1px solid #e8d09a;
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .season-nav .sn-badge {
+    background: var(--gold);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .season-nav p { font-size: 14px; line-height: 1.65; color: var(--text-mid); }
+  .season-nav strong { color: var(--forest-dark); }
+
+  /* ── DAY PANEL ── */
+  .day-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+  }
+  .day-number-pill {
+    background: var(--forest);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-top: 6px;
+  }
+  .day-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 4vw, 28px);
+    color: var(--forest-dark);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .day-header-text .day-icon { font-size: 28px; }
+
+  /* Scripture block */
+  .scripture-block {
+    background: linear-gradient(to right, var(--forest-pale), var(--warm-white));
+    border-left: 4px solid var(--forest);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .scripture-block .scripture-label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--forest-light);
+    margin-bottom: 6px;
+  }
+  .scripture-block p {
+    font-style: italic;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--text-dark);
+  }
+  .scripture-block cite {
+    display: block;
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 6px;
+    font-style: normal;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* Section accordion */
+  .section-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .section-card:hover { box-shadow: 0 4px 18px var(--shadow); }
+
+  .section-toggle {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+  }
+  .section-toggle:hover { background: var(--forest-pale); }
+
+  .section-toggle.open { background: var(--forest-pale); }
+
+  .sec-icon-wrap {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .before-color { background: #e8f4ff; }
+  .during-color { background: #edf8ed; }
+  .after-color  { background: #fff4e6; }
+
+  .sec-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    flex: 1;
+  }
+  .before-txt { color: #3a6fa8; }
+  .during-txt { color: var(--forest); }
+  .after-txt  { color: #b06a18; }
+
+  .sec-chevron {
+    color: var(--text-light);
+    font-size: 18px;
+    transition: transform 0.3s;
+    font-family: sans-serif;
+  }
+  .section-toggle.open .sec-chevron { transform: rotate(180deg); }
+
+  .section-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .section-body.open { max-height: 600px; }
+
+  .section-inner {
+    padding: 4px 20px 20px 74px;
+  }
+
+  .section-inner ul {
+    list-style: none;
+    padding: 0;
+  }
+  .section-inner ul li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--text-mid);
+    margin-bottom: 6px;
+  }
+  .section-inner ul li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    color: var(--forest-light);
+    top: 5px;
+  }
+
+  .section-inner .prayer-box {
+    background: linear-gradient(135deg, var(--forest-pale), #fff);
+    border: 1px dashed var(--forest-light);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--forest-dark);
+  }
+
+  .section-inner .reflect-list {
+    background: var(--gold-pale);
+    border: 1px solid #e8d09a;
+    border-radius: 10px;
+    padding: 14px 16px 14px 30px;
+    margin-top: 8px;
+  }
+  .section-inner .reflect-list li::before { color: var(--gold); }
+  .section-inner .reflect-list li { color: #6b4c10; }
+
+  /* Email section */
+  .email-section {
+    background: linear-gradient(135deg, #f0f7ef, var(--warm-white));
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 22px;
+    margin-top: 24px;
+  }
+  .email-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--forest-dark);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .email-section .email-sub {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 16px;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .email-form label {
+    display: block;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 5px;
+    margin-top: 14px;
+  }
+  .email-form label:first-of-type { margin-top: 0; }
+
+  .email-form input,
+  .email-form textarea,
+  .email-form select {
+    width: 100%;
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .email-form input:focus,
+  .email-form textarea:focus,
+  .email-form select:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(54,82,51,0.1);
+  }
+  .email-form textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.65;
+  }
+
+  .recipient-toggle {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .rec-btn {
+    flex: 1;
+    padding: 9px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .rec-btn.active {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #fff;
+  }
+
+  .send-btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .send-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .send-btn:active { transform: translateY(0); }
+
+  .email-success {
+    display: none;
+    background: #edf8ed;
+    border: 1px solid #a8d4a5;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13.5px;
+    color: var(--forest-dark);
+    text-align: center;
+  }
+
+  /* Progress dots */
+  .season-progress {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 28px 0 8px;
+  }
+  .prog-dot {
+    width: 28px; height: 8px;
+    border-radius: 4px;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .prog-dot.done { background: var(--forest); }
+  .prog-dot.current { background: var(--gold); }
+
+  @media (max-width: 600px) {
+    .content-area { padding: 20px 14px 48px; }
+    .how-to-grid { grid-template-columns: 1fr 1fr; }
+    .section-inner { padding-left: 16px; }
+    .tab-btn { min-width: 66px; font-size: 10.5px; padding: 12px 6px; }
+    .tab-btn .tab-icon { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <span class="leaf-accent leaf-l">🍃</span>
+  <span class="leaf-accent leaf-r">🌿</span>
+  <div class="series-badge">10-Season Series · Days 11–15</div>
+  <h1>Resting in God</h1>
+  <div class="season-label">Season 3 — Rediscovering Delight</div>
+  <div class="psalm-ref">"In Your presence there is fullness of joy." — Psalm 16:11</div>
+</header>
+
+<!-- TAB BAR -->
+<nav class="tab-wrapper">
+  <div class="tab-bar" role="tablist">
+    <button class="tab-btn active" data-tab="intro" role="tab">
+      <span class="tab-icon">🌿</span>Guide
+    </button>
+    <button class="tab-btn" data-tab="day11" role="tab">
+      <span class="tab-icon">🌄</span>Day 11
+    </button>
+    <button class="tab-btn" data-tab="day12" role="tab">
+      <span class="tab-icon">🍽️</span>Day 12
+    </button>
+    <button class="tab-btn" data-tab="day13" role="tab">
+      <span class="tab-icon">🎶</span>Day 13
+    </button>
+    <button class="tab-btn" data-tab="day14" role="tab">
+      <span class="tab-icon">🌸</span>Day 14
+    </button>
+    <button class="tab-btn" data-tab="day15" role="tab">
+      <span class="tab-icon">🕊️</span>Day 15
+    </button>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<main class="content-area">
+
+  <!-- INTRO -->
+  <section class="tab-panel active" id="intro">
+    <div class="intro-hero">
+      <h2>Receiving Joy as a Gift From God</h2>
+      <p style="font-size:14.5px;line-height:1.75;opacity:0.92;margin-bottom:4px;">
+        Sabbath is not only about stopping work. It is also about learning to delight in God and in the goodness of the life He has given. Many people feel uncomfortable with joy, rest, beauty, or pleasure — because over time, they have learned to value productivity more than presence. The soul grows tired and heavy, unable to notice simple gifts.
+      </p>
+      <p style="font-size:14.5px;line-height:1.75;opacity:0.92;margin-bottom:0;">
+        This season is an invitation to <strong>rediscover delight without guilt.</strong>
+      </p>
+      <div class="verse">"You make known to me the path of life; in Your presence there is fullness of joy."<cite>— Psalm 16:11</cite></div>
+    </div>
+
+    <div class="how-to-grid">
+      <div class="how-card">
+        <div class="hc-icon">👁️</div>
+        <h3>Pay Attention</h3>
+        <p>Slow down enough to notice beauty around you — in creation, in people, in quiet moments.</p>
+      </div>
+      <div class="how-card">
+        <div class="hc-icon">🎁</div>
+        <h3>Enjoy Gifts</h3>
+        <p>Receive simple pleasures as gifts from God without measuring their worth by productivity.</p>
+      </div>
+      <div class="how-card">
+        <div class="hc-icon">🙏</div>
+        <h3>Cultivate Gratitude</h3>
+        <p>Let what you notice lead you into worship. Delight is not selfish when it moves your heart toward God.</p>
+      </div>
+      <div class="how-card">
+        <div class="hc-icon">✍️</div>
+        <h3>Reflect & Record</h3>
+        <p>After each Sabbath Day, write down and email your reflections to yourself or a trusted companion.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--warm-white);border:1px solid var(--border);border-radius:14px;padding:22px 22px 18px;margin-bottom:20px;">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--forest-dark);font-size:17px;margin-bottom:14px;">Each Sabbath Day Has Three Movements</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div style="background:#e8f4ff;border-radius:8px;padding:8px 12px;font-size:20px;flex-shrink:0;">🌅</div>
+          <div><strong style="font-family:'Nunito',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#3a6fa8;">Before</strong><br><span style="font-size:14px;color:var(--text-mid);line-height:1.65;">Prepare your heart to receive joy and rest as gifts from God.</span></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div style="background:#edf8ed;border-radius:8px;padding:8px 12px;font-size:20px;flex-shrink:0;">☀️</div>
+          <div><strong style="font-family:'Nunito',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--forest);">During</strong><br><span style="font-size:14px;color:var(--text-mid);line-height:1.65;">Practice simple rhythms of delight, gratitude, beauty, and celebration.</span></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div style="background:#fff4e6;border-radius:8px;padding:8px 12px;font-size:20px;flex-shrink:0;">🌙</div>
+          <div><strong style="font-family:'Nunito',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b06a18;">After</strong><br><span style="font-size:14px;color:var(--text-mid);line-height:1.65;">Reflect on what refreshed your soul and drew you closer to God.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="season-nav">
+      <div class="sn-badge">3</div>
+      <p>This is <strong>Season 3</strong> of a <strong>10-Season Series</strong> called <em>Resting in God</em>. You are currently on <strong>Days 11–15</strong>. Each season builds gently on the one before, helping you cultivate rhythms of rest, delight, and deeper communion with God.</p>
+    </div>
+
+    <div class="season-progress" title="10 seasons progress">
+      <div class="prog-dot done"></div>
+      <div class="prog-dot done"></div>
+      <div class="prog-dot current"></div>
+      <div class="prog-dot"></div>
+      <div class="prog-dot"></div>
+      <div class="prog-dot"></div>
+      <div class="prog-dot"></div>
+      <div class="prog-dot"></div>
+      <div class="prog-dot"></div>
+      <div class="prog-dot"></div>
+    </div>
+    <p style="text-align:center;font-family:'Nunito',sans-serif;font-size:11.5px;color:var(--text-light);letter-spacing:0.5px;">Season 3 of 10</p>
+  </section>
+
+  <!-- DAY 11 -->
+  <section class="tab-panel" id="day11">
+    <div class="day-header">
+      <div>
+        <div class="day-number-pill">Day 11</div>
+      </div>
+      <div class="day-header-text">
+        <div class="day-icon">🌄</div>
+        <h2>Delight in Creation</h2>
+      </div>
+    </div>
+
+    <div class="scripture-block">
+      <div class="scripture-label">Scripture for Today</div>
+      <p>Read <strong>Psalm 19</strong> slowly — the heavens declare the glory of God, and the sky above proclaims His handiwork.</p>
+      <cite>Psalm 19</cite>
+    </div>
+
+    <div class="section-card">
+      <button class="section-toggle open" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap before-color">🌅</div>
+        <span class="sec-title before-txt">Before</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body open">
+        <div class="section-inner">
+          <ul>
+            <li>Prepare to spend some time outdoors if possible.</li>
+            <li>Leave behind the mindset of rushing from place to place.</li>
+            <li>Bring only what you truly need for the day.</li>
+          </ul>
+          <div class="prayer-box">
+            🙏 <em>"Lord, open my eyes to the beauty of Your creation."</em>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <button class="section-toggle" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap during-color">☀️</div>
+        <span class="sec-title during-txt">During</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <ul>
+            <li>Read Psalm 19 slowly.</li>
+            <li>Take a slow walk outside.</li>
+            <li>Observe the sky, trees, plants, sounds, and movement around you.</li>
+            <li>Resist the urge to photograph everything.</li>
+            <li>Spend several moments simply noticing creation with gratitude.</li>
+            <li>Thank God for specific details you observe.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <button class="section-toggle" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap after-color">🌙</div>
+        <span class="sec-title after-txt">After — Reflect</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <ul class="reflect-list">
+            <li>What beauty did I notice today?</li>
+            <li>How did creation help me become more aware of God?</li>
+            <li>Write down three things that brought wonder or peace.</li>
+          </ul>
+          <p style="font-size:13.5px;color:var(--text-mid);margin-top:12px;line-height:1.65;">End your Sabbath with gratitude.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="email-section">
+      <h3>✉️ Email Your Reflections</h3>
+      <p class="email-sub">Send your Day 11 reflections to yourself or a trusted companion for safekeeping and accountability.</p>
+      <div class="email-form" id="form-day11">
+        <div class="recipient-toggle">
+          <button class="rec-btn active" onclick="setRecipient('day11','self',this)">✉ To Myself</button>
+          <button class="rec-btn" onclick="setRecipient('day11','other',this)">👤 To Someone Else</button>
+        </div>
+        <label>Your Email</label>
+        <input type="email" id="day11-from" placeholder="your@email.com">
+        <div id="day11-other-wrap" style="display:none">
+          <label>Recipient's Email</label>
+          <input type="email" id="day11-to" placeholder="friend@email.com">
+        </div>
+        <label>My Reflection on Day 11</label>
+        <textarea id="day11-reflection" placeholder="What beauty did I notice today? How did creation help me become more aware of God? Three things that brought wonder or peace..."></textarea>
+        <button class="send-btn" onclick="sendEmail('day11','Day 11 – Delight in Creation')">
+          ✦ Send My Reflection
+        </button>
+        <div class="email-success" id="day11-success">🌿 Your reflection has been sent! May it become a reminder of God's beauty in your life.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 12 -->
+  <section class="tab-panel" id="day12">
+    <div class="day-header">
+      <div><div class="day-number-pill">Day 12</div></div>
+      <div class="day-header-text">
+        <div class="day-icon">🍽️</div>
+        <h2>Sharing a Slow Meal</h2>
+      </div>
+    </div>
+    <div class="scripture-block">
+      <div class="scripture-label">Scripture for Today</div>
+      <p>Read <strong>Luke 24:28–32</strong> slowly — as they sat at the table, He took the bread, blessed it, broke it, and gave it to them. And their eyes were opened.</p>
+      <cite>Luke 24:28–32</cite>
+    </div>
+    <div class="section-card">
+      <button class="section-toggle open" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap before-color">🌅</div>
+        <span class="sec-title before-txt">Before</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body open">
+        <div class="section-inner">
+          <ul>
+            <li>Prepare a meal thoughtfully and unhurriedly if possible.</li>
+            <li>Avoid multitasking while preparing for your Sabbath.</li>
+            <li>Invite peace into your environment.</li>
+          </ul>
+          <div class="prayer-box">🙏 <em>"Lord, teach me to receive daily bread with gratitude."</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-card">
+      <button class="section-toggle" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap during-color">☀️</div>
+        <span class="sec-title during-txt">During</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <ul>
+            <li>Read Luke 24:28–32 slowly.</li>
+            <li>Eat one meal without screens or distractions.</li>
+            <li>Slow down your pace while eating.</li>
+            <li>Notice flavors, textures, smells, and conversation.</li>
+            <li>If sharing the meal with others, listen attentively and enjoy their presence.</li>
+            <li>Offer thanks before and after the meal.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="section-card">
+      <button class="section-toggle" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap after-color">🌙</div>
+        <span class="sec-title after-txt">After — Reflect</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <ul class="reflect-list">
+            <li>What made this meal feel different?</li>
+            <li>How does slowing down affect my awareness of God?</li>
+          </ul>
+          <p style="font-size:13.5px;color:var(--text-mid);margin-top:12px;line-height:1.65;">Thank God for provision and companionship. Carry gratitude into the coming week.</p>
+        </div>
+      </div>
+    </div>
+    <div class="email-section">
+      <h3>✉️ Email Your Reflections</h3>
+      <p class="email-sub">Send your Day 12 reflections to yourself or a trusted companion.</p>
+      <div class="email-form" id="form-day12">
+        <div class="recipient-toggle">
+          <button class="rec-btn active" onclick="setRecipient('day12','self',this)">✉ To Myself</button>
+          <button class="rec-btn" onclick="setRecipient('day12','other',this)">👤 To Someone Else</button>
+        </div>
+        <label>Your Email</label>
+        <input type="email" id="day12-from" placeholder="your@email.com">
+        <div id="day12-other-wrap" style="display:none">
+          <label>Recipient's Email</label>
+          <input type="email" id="day12-to" placeholder="friend@email.com">
+        </div>
+        <label>My Reflection on Day 12</label>
+        <textarea id="day12-reflection" placeholder="What made this meal feel different? How does slowing down affect my awareness of God?..."></textarea>
+        <button class="send-btn" onclick="sendEmail('day12','Day 12 – Sharing a Slow Meal')">✦ Send My Reflection</button>
+        <div class="email-success" id="day12-success">🍽️ Your reflection has been sent! May the table always be a place where God draws near.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 13 -->
+  <section class="tab-panel" id="day13">
+    <div class="day-header">
+      <div><div class="day-number-pill">Day 13</div></div>
+      <div class="day-header-text">
+        <div class="day-icon">🎶</div>
+        <h2>Holy Enjoyment</h2>
+      </div>
+    </div>
+    <div class="scripture-block">
+      <div class="scripture-label">Scripture for Today</div>
+      <p>Read <strong>Ecclesiastes 3:12–13</strong> slowly — I perceived that there is nothing better for people than to be joyful and to do good as long as they live; also that everyone should eat and drink and take pleasure in all his toil — this is God's gift to man.</p>
+      <cite>Ecclesiastes 3:12–13</cite>
+    </div>
+    <div class="section-card">
+      <button class="section-toggle open" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap before-color">🌅</div>
+        <span class="sec-title before-txt">Before</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body open">
+        <div class="section-inner">
+          <ul>
+            <li>Think about an activity that genuinely refreshes your soul.</li>
+            <li>Release any guilt connected to enjoyment or pleasure.</li>
+          </ul>
+          <div class="prayer-box">🙏 <em>"Lord, help me receive joy as Your gift."</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-card">
+      <button class="section-toggle" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap during-color">☀️</div>
+        <span class="sec-title during-txt">During</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <ul>
+            <li>Read Ecclesiastes 3:12–13 slowly.</li>
+            <li>Spend time doing something life-giving: reading, listening to music, gardening, drawing, walking, enjoying coffee slowly, or resting with family.</li>
+            <li>Do not measure the value of the activity by productivity.</li>
+            <li>Notice moments of joy and thank God for them.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="section-card">
+      <button class="section-toggle" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap after-color">🌙</div>
+        <span class="sec-title after-txt">After — Reflect</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <ul class="reflect-list">
+            <li>What activities bring life to my soul?</li>
+            <li>Why is it sometimes difficult to enjoy good gifts freely?</li>
+          </ul>
+          <p style="font-size:13.5px;color:var(--text-mid);margin-top:12px;line-height:1.65;">Thank God for the ability to experience delight. End with a short prayer of gratitude.</p>
+        </div>
+      </div>
+    </div>
+    <div class="email-section">
+      <h3>✉️ Email Your Reflections</h3>
+      <p class="email-sub">Send your Day 13 reflections to yourself or a trusted companion.</p>
+      <div class="email-form">
+        <div class="recipient-toggle">
+          <button class="rec-btn active" onclick="setRecipient('day13','self',this)">✉ To Myself</button>
+          <button class="rec-btn" onclick="setRecipient('day13','other',this)">👤 To Someone Else</button>
+        </div>
+        <label>Your Email</label>
+        <input type="email" id="day13-from" placeholder="your@email.com">
+        <div id="day13-other-wrap" style="display:none">
+          <label>Recipient's Email</label>
+          <input type="email" id="day13-to" placeholder="friend@email.com">
+        </div>
+        <label>My Reflection on Day 13</label>
+        <textarea id="day13-reflection" placeholder="What activities bring life to my soul? Why is it sometimes difficult to enjoy good gifts freely?..."></textarea>
+        <button class="send-btn" onclick="sendEmail('day13','Day 13 – Holy Enjoyment')">✦ Send My Reflection</button>
+        <div class="email-success" id="day13-success">🎶 Your reflection has been sent! Keep receiving joy as a holy gift from God.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 14 -->
+  <section class="tab-panel" id="day14">
+    <div class="day-header">
+      <div><div class="day-number-pill">Day 14</div></div>
+      <div class="day-header-text">
+        <div class="day-icon">🌸</div>
+        <h2>Gratitude and Wonder</h2>
+      </div>
+    </div>
+    <div class="scripture-block">
+      <div class="scripture-label">Scripture for Today</div>
+      <p>Read <strong>Psalm 103</strong> slowly — Bless the Lord, O my soul, and forget not all His benefits: who forgives all your iniquity, who heals all your diseases, who redeems your life from the pit.</p>
+      <cite>Psalm 103</cite>
+    </div>
+    <div class="section-card">
+      <button class="section-toggle open" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap before-color">🌅</div>
+        <span class="sec-title before-txt">Before</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body open">
+        <div class="section-inner">
+          <ul>
+            <li>Begin your Sabbath by naming several blessings from the past week.</li>
+            <li>Write them down if possible.</li>
+          </ul>
+          <div class="prayer-box">🙏 <em>"Lord, help me notice Your goodness today."</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-card">
+      <button class="section-toggle" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap during-color">☀️</div>
+        <span class="sec-title during-txt">During</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <ul>
+            <li>Read Psalm 103 slowly.</li>
+            <li>Throughout the day, intentionally notice small gifts: a cool breeze, a smile, laughter, music, rest, companionship, quiet moments.</li>
+            <li>Pause frequently to give thanks.</li>
+            <li>Avoid complaining or dwelling on frustrations today.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="section-card">
+      <button class="section-toggle" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap after-color">🌙</div>
+        <span class="sec-title after-txt">After — Reflect</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <ul class="reflect-list">
+            <li>What moments filled me with gratitude?</li>
+            <li>What do I often overlook in daily life?</li>
+          </ul>
+          <p style="font-size:13.5px;color:var(--text-mid);margin-top:12px;line-height:1.65;">Write a short prayer of thanksgiving. Rest in the awareness of God's kindness.</p>
+        </div>
+      </div>
+    </div>
+    <div class="email-section">
+      <h3>✉️ Email Your Reflections</h3>
+      <p class="email-sub">Send your Day 14 reflections to yourself or a trusted companion.</p>
+      <div class="email-form">
+        <div class="recipient-toggle">
+          <button class="rec-btn active" onclick="setRecipient('day14','self',this)">✉ To Myself</button>
+          <button class="rec-btn" onclick="setRecipient('day14','other',this)">👤 To Someone Else</button>
+        </div>
+        <label>Your Email</label>
+        <input type="email" id="day14-from" placeholder="your@email.com">
+        <div id="day14-other-wrap" style="display:none">
+          <label>Recipient's Email</label>
+          <input type="email" id="day14-to" placeholder="friend@email.com">
+        </div>
+        <label>My Reflection on Day 14</label>
+        <textarea id="day14-reflection" placeholder="What moments filled me with gratitude? What do I often overlook in daily life? A short prayer of thanksgiving..."></textarea>
+        <button class="send-btn" onclick="sendEmail('day14','Day 14 – Gratitude and Wonder')">✦ Send My Reflection</button>
+        <div class="email-success" id="day14-success">🌸 Your reflection has been sent! May your wonder in God's goodness keep growing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 15 -->
+  <section class="tab-panel" id="day15">
+    <div class="day-header">
+      <div><div class="day-number-pill">Day 15</div></div>
+      <div class="day-header-text">
+        <div class="day-icon">🕊️</div>
+        <h2>Celebrating Simple Gifts</h2>
+      </div>
+    </div>
+    <div class="scripture-block">
+      <div class="scripture-label">Scripture for Today</div>
+      <p>Read <strong>James 1:17</strong> slowly — Every good gift and every perfect gift is from above, coming down from the Father of lights, with whom there is no variation or shadow due to change.</p>
+      <cite>James 1:17</cite>
+    </div>
+    <div class="section-card">
+      <button class="section-toggle open" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap before-color">🌅</div>
+        <span class="sec-title before-txt">Before</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body open">
+        <div class="section-inner">
+          <ul>
+            <li>Simplify your expectations for the day.</li>
+            <li>Let go of pressure to create a "perfect Sabbath."</li>
+          </ul>
+          <div class="prayer-box">🙏 <em>"Lord, teach me to treasure simple gifts."</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-card">
+      <button class="section-toggle" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap during-color">☀️</div>
+        <span class="sec-title during-txt">During</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <ul>
+            <li>Read James 1:17 slowly.</li>
+            <li>Enjoy ordinary moments without needing them to become extraordinary.</li>
+            <li>Spend time with loved ones or in peaceful solitude.</li>
+            <li>Rest without needing entertainment every moment.</li>
+            <li>Notice how God often meets us through ordinary experiences.</li>
+            <li>Smile, breathe deeply, and remain present.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="section-card">
+      <button class="section-toggle" onclick="toggleSection(this)">
+        <div class="sec-icon-wrap after-color">🌙</div>
+        <span class="sec-title after-txt">After — Reflect</span>
+        <span class="sec-chevron">▾</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <ul class="reflect-list">
+            <li>What simple moments brought peace or joy today?</li>
+            <li>How can I become more attentive to God's daily gifts?</li>
+          </ul>
+          <p style="font-size:13.5px;color:var(--text-mid);margin-top:12px;line-height:1.65;">Thank God for sustaining you through ordinary grace. End your Sabbath with peaceful silence before God.</p>
+        </div>
+      </div>
+    </div>
+    <div class="email-section">
+      <h3>✉️ Email Your Reflections</h3>
+      <p class="email-sub">Send your Day 15 reflections to yourself or a trusted companion to close out this season.</p>
+      <div class="email-form">
+        <div class="recipient-toggle">
+          <button class="rec-btn active" onclick="setRecipient('day15','self',this)">✉ To Myself</button>
+          <button class="rec-btn" onclick="setRecipient('day15','other',this)">👤 To Someone Else</button>
+        </div>
+        <label>Your Email</label>
+        <input type="email" id="day15-from" placeholder="your@email.com">
+        <div id="day15-other-wrap" style="display:none">
+          <label>Recipient's Email</label>
+          <input type="email" id="day15-to" placeholder="friend@email.com">
+        </div>
+        <label>My Reflection on Day 15</label>
+        <textarea id="day15-reflection" placeholder="What simple moments brought peace or joy today? How can I become more attentive to God's daily gifts?..."></textarea>
+        <button class="send-btn" onclick="sendEmail('day15','Day 15 – Celebrating Simple Gifts')">✦ Send My Reflection</button>
+        <div class="email-success" id="day15-success">🕊️ Your Season 3 reflection has been sent! You have walked through Rediscovering Delight. Well done.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Tab navigation
+  var tabs = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+
+  tabs.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      tabs.forEach(function(t) { t.classList.remove('active'); });
+      panels.forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Accordion
+  function toggleSection(btn) {
+    var body = btn.nextElementSibling;
+    var isOpen = btn.classList.contains('open');
+    btn.classList.toggle('open', !isOpen);
+    body.classList.toggle('open', !isOpen);
+  }
+
+  // Recipient toggle
+  function setRecipient(day, type, btn) {
+    var wrap = document.getElementById(day + '-other-wrap');
+    var btns = btn.parentElement.querySelectorAll('.rec-btn');
+    btns.forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    wrap.style.display = type === 'other' ? 'block' : 'none';
+  }
+
+  // Email via mailto
+  function sendEmail(day, subject) {
+    var fromEl = document.getElementById(day + '-from');
+    var reflEl = document.getElementById(day + '-reflection');
+    var otherEl = document.getElementById(day + '-to');
+    var otherWrap = document.getElementById(day + '-other-wrap');
+
+    var fromVal = fromEl ? fromEl.value.trim() : '';
+    var reflVal = reflEl ? reflEl.value.trim() : '';
+    var toVal = (otherWrap && otherWrap.style.display !== 'none' && otherEl) ? otherEl.value.trim() : fromVal;
+
+    if (!fromVal) { alert('Please enter your email address.'); fromEl && fromEl.focus(); return; }
+    if (!reflVal) { alert('Please write your reflection before sending.'); reflEl && reflEl.focus(); return; }
+
+    var mailTo = toVal || fromVal;
+    var body = 'Resting in God – Season 3: Rediscovering Delight\n' + subject + '\n\n' + reflVal + '\n\n— Sent from the Resting in God Sabbath Guide';
+    var mailto = 'mailto:' + encodeURIComponent(mailTo) + '?subject=' + encodeURIComponent('Resting in God | ' + subject) + '&body=' + encodeURIComponent(body);
+
+    window.location.href = mailto;
+
+    var success = document.getElementById(day + '-success');
+    if (success) {
+      success.style.display = 'block';
+      setTimeout(function() { success.style.display = 'none'; }, 6000);
+    }
+  }
+</script>
+</body>
+</html>
